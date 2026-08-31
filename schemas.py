@@ -18,6 +18,7 @@ from imperal_sdk import sdl
 
 class Thought(sdl.Entity):
     """One idea/discussion thread — the core unit of My Thoughts."""
+    id: str = ""
     title: str = ""
     status: str = ""  # open | archived
     message_count: int = 0
@@ -28,11 +29,14 @@ class Thought(sdl.Entity):
 
 
 class ThoughtList(sdl.EntityList[Thought]):
+    id: str = ""
+    title: str = ""
     pass
 
 
 class ThoughtMessage(sdl.Entity):
     """One message in a thought's discussion timeline."""
+    id: str = ""
     title: str = ""  # satisfies sdl.Entity's required base field (unused here)
     thought_id: str = ""
     role: str = ""  # user | webbee
@@ -41,11 +45,14 @@ class ThoughtMessage(sdl.Entity):
 
 
 class ThoughtMessageList(sdl.EntityList[ThoughtMessage]):
+    id: str = ""
+    title: str = ""
     pass
 
 
 class ThoughtChain(sdl.Entity):
     """A thought that graduated into something actionable."""
+    id: str = ""
     title: str = ""  # mirrors `name` below, satisfies sdl.Entity's required base field
     thought_id: str = ""
     name: str = ""
@@ -56,11 +63,14 @@ class ThoughtChain(sdl.Entity):
 
 
 class ThoughtChainList(sdl.EntityList[ThoughtChain]):
+    id: str = ""
+    title: str = ""
     pass
 
 
 class ProposedAction(sdl.Entity):
     """One background-analysis suggestion tied to a thought."""
+    id: str = ""
     thought_id: str = ""
     title: str = ""
     rationale: str = ""
@@ -71,6 +81,8 @@ class ProposedAction(sdl.Entity):
 
 
 class ProposedActionList(sdl.EntityList[ProposedAction]):
+    id: str = ""
+    title: str = ""
     pass
 
 
@@ -80,6 +92,7 @@ class ShareLink(sdl.Entity):
     create_share_link), so this record is just "things I've shared", not
     an access-control gate (there is no live revoke for a code someone
     already has -- see create_share_link's docstring)."""
+    id: str = ""
     title: str = ""  # satisfies sdl.Entity's required base field
     thought_id: str = ""
     label: str = ""  # short id used only to find this row again locally
@@ -87,6 +100,8 @@ class ShareLink(sdl.Entity):
 
 
 class ShareLinkList(sdl.EntityList[ShareLink]):
+    id: str = ""
+    title: str = ""
     pass
 
 
