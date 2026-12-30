@@ -1,6 +1,6 @@
 {
   "manifest_schema_version": 3,
-  "sdk_version": "5.9.19",
+  "sdk_version": "6.21.0",
   "app_id": "my-thoughts-app",
   "version": "0.1.0",
   "name": "My Thoughts",
@@ -185,15 +185,9 @@
             "description": "One idea/discussion thread — the core unit of My Thoughts.",
             "properties": {
               "id": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "integer"
-                  }
-                ],
-                "title": "Id"
+                "default": "",
+                "title": "Id",
+                "type": "string"
               },
               "title": {
                 "default": "",
@@ -272,9 +266,6 @@
                 "type": "string"
               }
             },
-            "required": [
-              "id"
-            ],
             "title": "Thought",
             "type": "object",
             "x-sdl": "entity"
@@ -316,6 +307,16 @@
             "default": false,
             "title": "Has More",
             "type": "boolean"
+          },
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
           }
         },
         "required": [
@@ -358,15 +359,9 @@
             "description": "One message in a thought's discussion timeline.",
             "properties": {
               "id": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "integer"
-                  }
-                ],
-                "title": "Id"
+                "default": "",
+                "title": "Id",
+                "type": "string"
               },
               "title": {
                 "default": "",
@@ -447,9 +442,6 @@
                 "type": "string"
               }
             },
-            "required": [
-              "id"
-            ],
             "title": "ThoughtMessage",
             "type": "object",
             "x-sdl": "entity"
@@ -491,6 +483,16 @@
             "default": false,
             "title": "Has More",
             "type": "boolean"
+          },
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
           }
         },
         "required": [
@@ -669,15 +671,9 @@
             "description": "A thought that graduated into something actionable.",
             "properties": {
               "id": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "integer"
-                  }
-                ],
-                "title": "Id"
+                "default": "",
+                "title": "Id",
+                "type": "string"
               },
               "title": {
                 "default": "",
@@ -744,9 +740,6 @@
                 "type": "string"
               }
             },
-            "required": [
-              "id"
-            ],
             "title": "ThoughtChain",
             "type": "object",
             "x-sdl": "entity"
@@ -788,6 +781,16 @@
             "default": false,
             "title": "Has More",
             "type": "boolean"
+          },
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
           }
         },
         "required": [
@@ -895,15 +898,9 @@
             "description": "One background-analysis suggestion tied to a thought.",
             "properties": {
               "id": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "integer"
-                  }
-                ],
-                "title": "Id"
+                "default": "",
+                "title": "Id",
+                "type": "string"
               },
               "title": {
                 "default": "",
@@ -982,9 +979,6 @@
                 "type": "string"
               }
             },
-            "required": [
-              "id"
-            ],
             "title": "ProposedAction",
             "type": "object",
             "x-sdl": "entity"
@@ -1026,6 +1020,16 @@
             "default": false,
             "title": "Has More",
             "type": "boolean"
+          },
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
           }
         },
         "required": [
@@ -1132,15 +1136,9 @@
             "description": "Local bookkeeping record of a share the owner created -- the actual\nshare content travels self-contained in the code/url itself (see\ncreate_share_link), so this record is just \"things I've shared\", not\nan access-control gate (there is no live revoke for a code someone\nalready has -- see create_share_link's docstring).",
             "properties": {
               "id": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "integer"
-                  }
-                ],
-                "title": "Id"
+                "default": "",
+                "title": "Id",
+                "type": "string"
               },
               "title": {
                 "default": "",
@@ -1216,9 +1214,6 @@
                 "type": "string"
               }
             },
-            "required": [
-              "id"
-            ],
             "title": "ShareLink",
             "type": "object",
             "x-sdl": "entity"
@@ -1260,6 +1255,16 @@
             "default": false,
             "title": "Has More",
             "type": "boolean"
+          },
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
           }
         },
         "required": [
@@ -1354,6 +1359,8 @@
       "icon": "💭",
       "refresh": "manual",
       "center_overlay": false,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60,
       "default_width": 300,
       "min_width": 240,
       "max_width": 460
@@ -1365,7 +1372,9 @@
       "tree": {},
       "icon": "💭",
       "refresh": "manual",
-      "center_overlay": true
+      "center_overlay": true,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60
     },
     {
       "panel_id": "thought_context",
@@ -1375,6 +1384,8 @@
       "icon": "🧭",
       "refresh": "manual",
       "center_overlay": false,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60,
       "default_width": 320
     }
   ]

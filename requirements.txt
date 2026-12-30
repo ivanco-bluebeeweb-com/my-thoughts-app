@@ -1,1 +1,1 @@
-imperal-sdk>=5.11.0
+imperal-sdk>=6.21.0
